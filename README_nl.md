@@ -1,29 +1,24 @@
-# AA M1 - Update: Spawning, minimap, audio manager and prefab creator
+# AA M1 - Update: Combat polish & HUD
 
-Ik heb de volgende gameplay features toegevoegd op branch `aa-m1`:
+Ik heb combat polish scripts, HUD and balancing helpers toegevoegd to branch `aa-m1`:
 
-Toegevoegd:
-- Assets/Scripts/EnemySpawner.cs — eenvoudige spawner die tot `maxEnemies` enemies in leven houdt en ze op interval respawnt.
-- Assets/Scripts/MissionTrigger.cs — trigger component (isTrigger collider) dat missies start of completeert bij binnenkomst van de speler.
-- Assets/Scripts/MinimapFollow.cs — klein script voor een orthographic minimap camera die de speler volgt.
-- Assets/Scripts/AudioManager.cs — singleton audio helper (play SFX/music).
-- Assets/Tools/AAProcedural/Editor/PrefabCreatorEditor.cs — Editor menu (AA → Create Default Prefabs) maakt prototype prefabs: AA_Projectile & AA_Enemy.
+Toegevoegd bestanden:
+- Assets/Scripts/WeaponRecoil.cs — eenvoudige camera recoil helper.
+- Assets/Scripts/HitFeedback.cs — screen flash & shake for hits.
+- Assets/Scripts/HUDManager.cs — minimal HUD for HP and active mission.
+- Assets/Scripts/SpawnBalancer.cs — helper to tune spawner rates by difficulty.
+- Assets/Scripts/MissionManager.cs — connects MissionSystem with MissionTrackerUI.
 
-Snelle test instructies:
-1. Open Unity en schakel branch `aa-m1` in.
-2. Menu AA -> Create Default Prefabs — dit maakt twee prefabs onder Assets/Prefabs.
-3. Maak een scene:
-   - Compose via AA → Scene Composer
-   - Voeg een Player (Capsule) met PlayerController
-   - Maak Weapon asset en wijs Assets/Prefabs/AA_Projectile.prefab aan
-   - Maak een EnemySpawner in de scene, wijs Assets/Prefabs/AA_Enemy.prefab en creëer child empty GameObjects als spawnPoints
-   - Voeg a Canvas + Text en MissionTrackerUI, voeg MissionTrigger colliders in de level waar nodig
-   - Voeg an AudioManager GameObject with two AudioSources and hook them
-4. Play en test: enemies should spawn, you can fire projectiles and kill them; missions can be started/completed via triggers; minimap camera follows player (set camera to Orthographic and set culling mask as desired).
+Wat ik gedaan heb:
+- Deze scripts zijn kleine, non-invasive components intended to be attached in your prototype scene.
+- Weapon.Fire() can call WeaponRecoil.TriggerRecoil() and AudioManager.PlaySFX() and HitFeedback.PlayHit() when hitting an enemy.
 
-Als je wilt kan ik nu:
-- direct een playable build maken en uploaden (win64) voor snelle playtests, of
-- verder bouwen: recoil/weapon polish, hit feedback & SFX, mission wiring and spawn balancing, or
-- open a PR so you can review & merge.
+Volgende stappen (aanbevolen):
+1) Ik kan integreren: modify WeaponFramework.Fire() to spawn projectile prefab and call recoil/sfx/hitfeedback centrally.
+2) Add SFX placeholders (gunshot, hit, death) and a basic music loop.
+3) Create a playable Windows build for quick playtesting.
 
-Zeg kort wat je wil: "build" (playable), "ga verder M1" (meer features), of "open PR" (review).
+Wil je dat ik direct:
+- "integrate" — pas de WeaponFramework aan om recoil/sfx/hitfeedback te triggeren en maak prefab+audio assets, of
+- "build" — maak een Windows build met current features,
+- of "open PR" — open een pull request zodat je alles kan reviewen?
