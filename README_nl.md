@@ -1,27 +1,14 @@
-# AA M1 - Update: Weapon integration and player firing component
+# AA M1 - Update: Automated project & test scene creator
 
-Ik heb de volgende wijzigingen toegevoegd op branch `aa-m1` om wapens, recoil en sfx beter te integreren:
+Added an Editor utility `AA/Setup Project and Scene` which:
+- Creates prototype prefabs (AA_Projectile, AA_Enemy, AA_Player, AA_HUD, AA_AudioManager)
+- Creates a default Weapon asset (Assets/Weapons/DefaultWeapon.asset)
+- Creates a test scene (Assets/Scenes/AA_TestScene.unity) with player, spawn points, EnemySpawner, MissionSystem and HUD
 
-- PlayerController.cs: bij fire (linkermuis) zoekt het nu naar een PlayerWeapon component op dezelfde GameObject; als die bestaat roept PlayerWeapon.Fire(currentWeapon) aan. Dit voorkomt dat ScriptableObject weapon zelf moet weten van spelercomponenten.
+How to run in Unity:
+1. Open the project in Unity 2022.3.62f3 and switch to branch `aa-m1`.
+2. In the top menu choose: AA -> Setup Project and Scene
+3. Wait for the console message "AA setup complete — prefabs, weapon and test scene created." then open Assets/Scenes/AA_TestScene.unity
+4. Press Play to test the basic gameplay loop.
 
-- WeaponFramework.cs: uitgebreid met twee nieuwe velden:
-  - AudioClip shotSFX
-  - float recoilPitch, recoilYaw
-  De Fire(Vector3,Vector3) blijft beschikbaar als fallback en zet projectile.damage indien Projectile component aanwezig.
-
-- Nieuwe component: Assets/Scripts/PlayerWeapon.cs
-  - Instantiate projectiles, zet Projectile.damage en Rigidbody.velocity.
-  - Speel weapon.shotSFX via AudioManager.
-  - Trigger recoil via WeaponRecoil component (optioneel).
-
-Test stappen (snelle check in Unity):
-1) Zorg dat in de scene de Player GameObject een PlayerController heeft (zoals eerder). Voeg nu ook component PlayerWeapon en WeaponRecoil aan de Player.
-2) Stel PlayerWeapon.muzzleTransform (optioneel) naar de camera or a child transform in front of the player. Wijs defaultWeapon in PlayerWeapon if you want.
-3) Maak of open een Weapon asset (Assets -> Create -> AA -> Weapon) en zet projectilePrefab to Assets/Prefabs/AA_Projectile.prefab (of another prefab). Assign shotSFX if you have audio.
-4) Assign PlayerController.currentWeapon to that Weapon or rely on PlayerWeapon's defaultWeapon.
-5) Play and left-click to fire. You should see projectiles spawn, hear SFX (if assigned) and camera recoil if WeaponRecoil is attached.
-
-Wil je dat ik automatisch maak en comitte:
-- a Projectile prefab with Rigidbody and Projectile script, en
-- a Player prefab with PlayerController, PlayerWeapon, WeaponRecoil and HitFeedback prewired
-dan maak ik die prefabs en assets en commit ze in aa-m1. Antwoord "prefabs" en ik voeg ze toe.
+This speeds up initial playtesting — I will now continue polishing combat, SFX, missions and create a playable build unless you tell me to pause. (Jack Ellis is used as protagonist name.)
