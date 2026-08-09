@@ -25,7 +25,16 @@ public class PlayerController : MonoBehaviour
 
         if (Input.GetMouseButtonDown(0) && currentWeapon != null)
         {
-            currentWeapon.Fire(transform.position + transform.forward * 1.2f, transform.forward);
+            // If PlayerWeapon component exists it handles integration (recoil, sfx, projectiles)
+            var pw = GetComponent<PlayerWeapon>();
+            if (pw != null)
+            {
+                pw.Fire(currentWeapon);
+            }
+            else
+            {
+                currentWeapon.Fire(transform.position + transform.forward * 1.2f, transform.forward);
+            }
         }
 
         // simple look

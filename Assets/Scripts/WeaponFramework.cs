@@ -9,6 +9,11 @@ public class Weapon : ScriptableObject
     public GameObject projectilePrefab;
     public float projectileSpeed = 50f;
 
+    // integration fields
+    public AudioClip shotSFX;
+    public float recoilPitch = 2f;
+    public float recoilYaw = 0.5f;
+
     private float lastFire = 0f;
 
     public void Fire(Vector3 origin, Vector3 direction)
@@ -18,9 +23,14 @@ public class Weapon : ScriptableObject
         if (projectilePrefab != null)
         {
             var p = GameObject.Instantiate(projectilePrefab, origin, Quaternion.LookRotation(direction));
-            var rb = p.GetComponent<Rigidbody>();
-            if (rb == null) rb = p.AddComponent<Rigidbody>();
-            rb.velocity = direction.normalized * projectileSpeed;
+            var proj = p.GetComponent<Projectile>();
+            if (proj != null)
+            {
+                proj.damage = damage;
+                var rb = p.GetComponent<Rigidbody>();
+                if (rb == null) rb = p.AddComponent<Rigidbody>();
+                rb.velocity = direction.normalized * projectileSpeed;
+            }
             GameObject.Destroy(p, 5f);
         }
         else
