@@ -1,6 +1,14 @@
 Project: Low‑Poly Firewatch‑style demo (first‑person exploration)
 Aanbevolen Unity: 2021.3 LTS of 2022.3 LTS
 
+Nieuwe instructie (automatisch scene‑builder):
+- Open je Unity project (of maak een nieuw 3D project).
+- Open het menu LowPoly -> Setup Firewatch Demo. Dit maakt en slaat een scene op Assets/Scenes/MainScene.unity met Ground, Player, Camera, Environment en voorbeeld‑prefabs.
+- Druk Play om de demo te testen.
+
+Oude handmatige stappen (voor referentie):
+(De volledige handmatige setup staat hieronder voor het geval je liever zelf opbouwt — maar met de builder hoef je dat niet meer handmatig te doen.)
+
 Stap 0 — nieuw project
 - Maak een nieuw 3D Unity project (optioneel: URP template).
 - Sla scene op als "MainScene".
@@ -31,7 +39,7 @@ Stap 3 — Player
 
 Stap 4 — Prefabs (bomen/rotsen/collectables)
 - Maak simpele prefabs:
-  - Tree: Cylinder (trunk, brown) + Cone (leaves, green) als children onder empty GameObject "TreePrefab".
+  - Tree: Cylinder (trunk, brown) + Sphere (leaves, green) als children onder empty GameObject "TreePrefab".
   - Rock: Sphere, zet material grijs/bruinig, no smooth = acceptabel.
   - Collectable: Cube of small Cylinder met opvallende kleur; voeg Collider (isTrigger = true) en script Collectable.cs.
 - Zet prefabs in Assets/Prefabs.
@@ -57,17 +65,3 @@ Stap 8 — Input
 Stap 9 — Play & Test
 - Druk Play. Gebruik WASD om te lopen, muis om te kijken, Spatie om te springen.
 - Raak collectables aan om ze te verzamelen en HUD te updaten.
-
-Build naar Windows:
-- File -> Build Settings -> Scenes in Build (voeg MainScene toe).
-- Platform: PC, Mac & Linux Standalone, Target: Windows x86_64.
-- Klik Build en kies output map. Resultaat: exe + Data folder.
-
-Packaging (zip):
-- Stop Unity.
-- Zip de gehele projectmap (map met Assets, ProjectSettings, Packages) of alleen de map die je wilt delen.
-- Tip: deel als ZIP via Google Drive/WeTransfer/GitHub release.
-
-Extra tips:
-- Voor betere low‑poly look: importeer een gratis low‑poly asset pack (Asset Store) of gebruik flat shader (dupliceren vertices voor flat shading).
-- Wil je automatiseren: ik kan later een sample UnityPackage genereren (maar dat moet jij lokaal doen).
